@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "example-sse": {
+      "transport": "sse",
+      "url": "http://localhost:8931/sse",
+      "enabled": false
+    },
+    "example-filesystem": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\Windows\\Desktop"],
+      "enabled": false
+    }
+  }
+}

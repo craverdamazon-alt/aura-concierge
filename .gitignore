@@ -1,0 +1,50 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+
+# env files
+.env
+.env.local
+.env.*.local
+mcp.json
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# concierge runtime data (local DB, screenshots, isolated browser profile)
+/.concierge-data/
+/.concierge-browser/
+/.concierge-backups/
+
+# desktop installer staging & build outputs
+/desktop-stage/
+/dist-desktop/
+
+# local personal workspaces, toolchains & unrelated sub-projects in C:\AGTEST
+/artcraft-projects/
+/artcraft-workspace/
+/.toolchains/
+/Levitate/
+/Levitate-Android-arm64.apk
+/simpmusic-fork/
+/tv-imbalance-bridge/
+/tv-imbalance-worker/
+/tv-imbalance-docs/
+/docs/conversation-history.md
