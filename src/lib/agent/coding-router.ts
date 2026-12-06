@@ -130,17 +130,30 @@ export function classifyAntigravityFailure(message: string): {
 }
 
 const FORBIDDEN_SYSTEM_ROOTS = [
-  /^c:\\windows(\\|$)/i,
-  /^c:\\program files/i,
-  /^c:\\programdata(\\|$)/i,
+  /^[a-z]:[\\/]windows([\\/]|$)/i,
+  /^[a-z]:[\\/]program files/i,
+  /^[a-z]:[\\/]programdata([\\/]|$)/i,
+  /^\/(etc|usr|bin|sbin|boot|sys|proc)(\/|$)/i,
 ];
 
 export function resolveSafeCodingWorkdir(requested?: string): string {
   const fallback = process.cwd();
-  const target = requested?.trim()
-    ? path.isAbsolute(requested.trim())
-      ? path.resolve(requested.trim())
-      : path.resolve(fallback, requested.trim())
+  const trimmed = requested?.trim() ?? "";
+
+  if (trimmed) {
+    for (const re of FORBIDDEN_SYSTEM_ROOTS) {
+      if (re.test(trimmed)) {
+        throw new Error(
+          `Security block: refusing to run coding delegate inside system directory "${trimmed}".`
+        );
+      }
+    }
+  }
+
+  const target = trimmed
+    ? path.isAbsolute(trimmed)
+      ? path.resolve(trimmed)
+      : path.resolve(fallback, trimmed)
     : fallback;
 
   for (const re of FORBIDDEN_SYSTEM_ROOTS) {
